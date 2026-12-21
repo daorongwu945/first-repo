@@ -189,6 +189,36 @@
             background: var(--bg-light);
         }
 
+        #wispy {
+            scroll-margin-top: 150px;
+            margin-bottom: 25px;
+            border: 1px solid #39567b;
+            border-radius: 16px;
+            overflow: hidden;
+            background: radial-gradient(circle at 12% 45%, #24456b, #0c1423 55%);
+        }
+
+        .wispy-intro {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: clamp(20px, 4vw, 42px);
+        }
+
+        #wispy h3 { font-size: clamp(24px, 3vw, 36px); }
+        #wispy p { margin: 8px 0 20px; color: var(--text-dim); }
+        #wispy button[hidden] { display: none; }
+        #wispy button { cursor: pointer; border: 0; font: inherit; font-weight: bold; }
+        #wispy a { color: var(--accent); font-weight: bold; }
+        .wispy-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        #wispy iframe { display: block; border: 0; width: 100%; height: min(75vh, 680px); }
+
+        @media (max-width: 640px) {
+            .wispy-intro { flex-direction: column; text-align: center; gap: 12px; }
+            .wispy-intro img { width: 96px; height: 96px; }
+            .wispy-actions { justify-content: center; }
+        }
+
         .project-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -395,6 +425,21 @@
             My <span>Projects</span>
         </h2>
 
+        <article id="wispy">
+            <div class="wispy-intro">
+                <img src="https://wispy-and-the-magic-world.daorongwu.com/icon.svg" alt="" width="156" height="156" loading="lazy">
+                <div>
+                    <h3>Wispy and the Magic World</h3>
+                    <p>Guide a little mage through ten cursed realms. Jump across floating islands and battle bosses solo or with a friend online.</p>
+                    <div class="wispy-actions">
+                        <button type="button" class="btn" id="preview-toggle" aria-expanded="false" aria-controls="wispy-preview" hidden>Play preview</button>
+                        <a href="https://wispy-and-the-magic-world.daorongwu.com/">Open full game →</a>
+                    </div>
+                </div>
+            </div>
+            <div id="wispy-preview"></div>
+        </article>
+
         <div class="project-container">
 
             <article class="project-card">
@@ -473,6 +518,26 @@
     <button id="back-to-top" aria-label="Back to top" title="Go to top">↑</button>
 
     <script>
+        const toggle = document.getElementById('preview-toggle');
+        const preview = document.getElementById('wispy-preview');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+            const opening = !preview.firstElementChild;
+            if (opening) {
+                const game = document.createElement('iframe');
+                game.title = 'Wispy and the Magic World playable preview';
+                game.src = document.querySelector('#wispy a').href;
+                game.allowFullscreen = true;
+                preview.append(game);
+                preview.scrollIntoView({ block: 'center' });
+            } else {
+                preview.replaceChildren();
+                toggle.scrollIntoView({ block: 'center' });
+            }
+            toggle.setAttribute('aria-expanded', String(opening));
+            toggle.textContent = opening ? 'Close preview' : 'Play preview';
+        });
+
         const backToTop = document.getElementById('back-to-top');
 
         window.onscroll = function() {
