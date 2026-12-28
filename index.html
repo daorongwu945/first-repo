@@ -189,7 +189,7 @@
             background: var(--bg-light);
         }
 
-        #wispy {
+        .game-card {
             scroll-margin-top: 150px;
             margin-bottom: 25px;
             border: 1px solid #39567b;
@@ -198,25 +198,36 @@
             background: radial-gradient(circle at 12% 45%, #24456b, #0c1423 55%);
         }
 
-        .wispy-intro {
+        #war-fry {
+            --accent: #c9ef74;
+            --accent-hover: #e0ffa0;
+            border-color: #42776b;
+            background: radial-gradient(circle at 12% 45%, #25574d, #0c2327 55%);
+        }
+        #war-fry img { border-radius: 22%; box-shadow: 0 10px 24px #061d2455; }
+        #war-fry .eyebrow { font-size: 13px; font-weight: 700; color: #ffca73; letter-spacing: .08em; }
+        #war-fry iframe { height: clamp(300px, 58vw, min(78dvh, 790px)); background: #102c2b; }
+        .game-card a { text-decoration: none; }
+        .game-card a:hover { text-decoration: underline; }
+        .game-intro {
             display: flex;
             align-items: center;
             gap: 24px;
             padding: clamp(20px, 4vw, 42px);
         }
 
-        #wispy h3 { font-size: clamp(24px, 3vw, 36px); }
-        #wispy p { margin: 8px 0 20px; color: var(--text-dim); }
-        #wispy button[hidden] { display: none; }
-        #wispy button { cursor: pointer; border: 0; font: inherit; font-weight: bold; }
-        #wispy a { color: var(--accent); font-weight: bold; }
-        .wispy-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-        #wispy iframe { display: block; border: 0; width: 100%; height: min(75vh, 680px); }
+        .game-card h3 { font-size: clamp(24px, 3vw, 36px); }
+        .game-card p { margin: 8px 0 20px; color: var(--text-dim); }
+        .game-card button[hidden] { display: none; }
+        .game-card button { cursor: pointer; border: 0; font: inherit; font-weight: bold; }
+        .game-card a { color: var(--accent); font-weight: bold; }
+        .game-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        .game-card iframe { display: block; border: 0; width: 100%; height: min(75vh, 680px); }
 
         @media (max-width: 640px) {
-            .wispy-intro { flex-direction: column; text-align: center; gap: 12px; }
-            .wispy-intro img { width: 96px; height: 96px; }
-            .wispy-actions { justify-content: center; }
+            .game-intro { flex-direction: column; text-align: center; gap: 12px; }
+            .game-intro img { width: 96px; height: 96px; }
+            .game-actions { justify-content: center; }
         }
 
         .project-container {
@@ -285,6 +296,10 @@
 
         /* Mobile */
 
+        @media (max-width: 1120px) {
+            nav { flex-direction: column; gap: 14px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
+        }
         @media (max-width: 600px) {
             nav {
                 flex-direction: column;
@@ -357,6 +372,7 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="bookshelf.html">Bookshelf</a></li>
+                <li><a href="#war-fry">The War Fry</a></li>
                 <li><a href="https://wispy-and-the-magic-world.daorongwu.com/">Wispy and the Magic World</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -425,13 +441,29 @@
             My <span>Projects</span>
         </h2>
 
-        <article id="wispy">
-            <div class="wispy-intro">
+        <article id="war-fry" class="game-card">
+            <div class="game-intro">
+                <img src="https://the-war-fry.vercel.app/assets/war-fry-icon.svg" alt="" width="156" height="156" loading="lazy">
+                <div>
+                    <span class="eyebrow">20 WAVES &nbsp;·&nbsp; SOLO OR ONLINE CO-OP</span>
+                    <h3>The War Fry</h3>
+                    <p>One little fry against a flock of hungry seagulls. Dodge dive attacks, merge kitchen weapons and take down the Gullfather to rescue Mom.</p>
+                    <div class="game-actions">
+                        <button type="button" class="btn" aria-expanded="false" aria-controls="war-fry-preview" hidden>Play preview</button>
+                        <a href="https://the-war-fry.vercel.app/">Open full game →</a>
+                    </div>
+                </div>
+            </div>
+            <div id="war-fry-preview"></div>
+        </article>
+
+        <article id="wispy" class="game-card">
+            <div class="game-intro">
                 <img src="https://wispy-and-the-magic-world.daorongwu.com/icon.svg" alt="" width="156" height="156" loading="lazy">
                 <div>
                     <h3>Wispy and the Magic World</h3>
                     <p>Guide a little mage through ten cursed realms. Jump across floating islands and battle bosses solo or with a friend online.</p>
-                    <div class="wispy-actions">
+                    <div class="game-actions">
                         <button type="button" class="btn" id="preview-toggle" aria-expanded="false" aria-controls="wispy-preview" hidden>Play preview</button>
                         <a href="https://wispy-and-the-magic-world.daorongwu.com/">Open full game →</a>
                     </div>
@@ -518,25 +550,27 @@
     <button id="back-to-top" aria-label="Back to top" title="Go to top">↑</button>
 
     <script>
-        const toggle = document.getElementById('preview-toggle');
-        const preview = document.getElementById('wispy-preview');
-        toggle.hidden = false;
-        toggle.addEventListener('click', () => {
-            const opening = !preview.firstElementChild;
-            if (opening) {
-                const game = document.createElement('iframe');
-                game.title = 'Wispy and the Magic World playable preview';
-                game.src = document.querySelector('#wispy a').href;
-                game.allowFullscreen = true;
-                preview.append(game);
-                preview.scrollIntoView({ block: 'center' });
-            } else {
-                preview.replaceChildren();
-                toggle.scrollIntoView({ block: 'center' });
-            }
-            toggle.setAttribute('aria-expanded', String(opening));
-            toggle.textContent = opening ? 'Close preview' : 'Play preview';
-        });
+        for (const card of document.querySelectorAll('.game-card')) {
+            const toggle = card.querySelector('button');
+            const preview = document.getElementById(toggle.getAttribute('aria-controls'));
+            toggle.hidden = false;
+            toggle.addEventListener('click', () => {
+                const opening = !preview.firstElementChild;
+                if (opening) {
+                    const game = document.createElement('iframe');
+                    game.title = card.querySelector('h3').textContent + ' playable preview';
+                    game.src = card.querySelector('a').href;
+                    game.allowFullscreen = true;
+                    preview.append(game);
+                    game.scrollIntoView({ block: 'center' });
+                } else {
+                    preview.replaceChildren();
+                    toggle.scrollIntoView({ block: 'center' });
+                }
+                toggle.setAttribute('aria-expanded', String(opening));
+                toggle.textContent = opening ? 'Close preview' : 'Play preview';
+            });
+        }
 
         const backToTop = document.getElementById('back-to-top');
 
