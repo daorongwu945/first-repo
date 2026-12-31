@@ -7,440 +7,38 @@
     <meta name="description" content="Darren's Personal Portfolio - Showcase of projects and skills.">
     <title>Darren's Portfolio</title>
 
-    <style>
-        :root {
-            --bg-dark: #0f172a;
-            --bg-light: #1e293b;
-            --accent: #38bdf8;
-            --accent-hover: #7dd3fc;
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-            --text-dim: #cbd5e1;
-            --border: #334155;
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Accessibility */
-        a:focus-visible, .btn:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 4px;
-        }
-
-        /* Navigation */
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: var(--bg-light);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: var(--accent);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-
-        nav a {
-            color: var(--text-main);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        nav a:hover {
-            color: var(--accent);
-        }
-
-        /* Hero */
-
-        .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 6vw, 60px);
-            margin-bottom: 15px;
-        }
-
-        .hero h1 span {
-            color: var(--accent);
-        }
-
-        .hero h2 {
-            font-size: 24px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            max-width: 550px;
-            color: var(--text-dim);
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            background: var(--accent);
-            color: var(--bg-dark);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: var(--transition);
-        }
-
-        .btn:hover {
-            background: var(--accent-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
-        }
-
-        /* General sections */
-
-        section {
-            padding: 80px 10%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 40px;
-        }
-
-        .section-title span {
-            color: var(--accent);
-        }
-
-        /* About */
-
-        .about {
-            background: var(--bg-light);
-            text-align: center;
-        }
-
-        .about p {
-            max-width: 750px;
-            margin: auto;
-            color: var(--text-dim);
-            font-size: 18px;
-        }
-
-        /* Skills */
-
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .skill {
-            background: var(--bg-light);
-            padding: 20px 35px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .skill:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        /* Projects */
-
-        .projects {
-            background: var(--bg-light);
-        }
-
-        .game-card {
-            scroll-margin-top: 150px;
-            margin-bottom: 25px;
-            border: 1px solid #39567b;
-            border-radius: 16px;
-            overflow: hidden;
-            background: radial-gradient(circle at 12% 45%, #24456b, #0c1423 55%);
-        }
-
-        #war-fry {
-            --accent: #c9ef74;
-            --accent-hover: #e0ffa0;
-            border-color: #42776b;
-            background: radial-gradient(circle at 12% 45%, #25574d, #0c2327 55%);
-        }
-        #war-fry img { border-radius: 22%; box-shadow: 0 10px 24px #061d2455; }
-        #war-fry .eyebrow { font-size: 13px; font-weight: 700; color: #ffca73; letter-spacing: .08em; }
-        #war-fry iframe { height: clamp(300px, 58vw, min(78dvh, 790px)); background: #102c2b; }
-        .game-card a { text-decoration: none; }
-        .game-card a:hover { text-decoration: underline; }
-        .game-intro {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            padding: clamp(20px, 4vw, 42px);
-        }
-
-        .game-card h3 { font-size: clamp(24px, 3vw, 36px); }
-        .game-card p { margin: 8px 0 20px; color: var(--text-dim); }
-        .game-card button[hidden] { display: none; }
-        .game-card button { cursor: pointer; border: 0; font: inherit; font-weight: bold; }
-        .game-card a { color: var(--accent); font-weight: bold; }
-        .game-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-        .game-card iframe { display: block; border: 0; width: 100%; height: min(75vh, 680px); }
-
-        @media (max-width: 640px) {
-            .game-intro { flex-direction: column; text-align: center; gap: 12px; }
-            .game-intro img { width: 96px; height: 96px; }
-            .game-actions { justify-content: center; }
-        }
-
-        .project-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: var(--bg-dark);
-            border-radius: 12px;
-            padding: 30px;
-            border: 1px solid var(--border);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--accent);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-
-        .project-card h3 {
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
-
-        .project-card p {
-            color: var(--text-dim);
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .project-card a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: bold;
-            transition: var(--transition);
-        }
-
-        .project-card a:hover {
-            color: var(--accent-hover);
-        }
-
-        /* Contact */
-
-        .contact {
-            text-align: center;
-        }
-
-        .contact p {
-            margin-bottom: 25px;
-            color: var(--text-dim);
-        }
-
-        /* Footer */
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: var(--bg-light);
-            color: var(--text-muted);
-        }
-
-        /* Mobile */
-
-        @media (max-width: 1120px) {
-            nav { flex-direction: column; gap: 14px; }
-            nav ul { flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
-        }
-        @media (max-width: 600px) {
-            nav {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav ul {
-                gap: 12px;
-                font-size: 14px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            section {
-                padding: 60px 6%;
-            }
-
-            .section-title {
-                font-size: 30px;
-            }
-        }
-
-        /* Back to Top Button */
-        #back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--accent);
-            color: var(--bg-dark);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 1000;
-            border: none;
-            cursor: pointer;
-            font-size: 24px;
-        }
-
-        #back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #back-to-top:hover {
-            background: var(--accent-hover);
-            transform: translateY(-5px);
-        }
-    </style>
+    <link rel="stylesheet" href="home.css">
 </head>
-
-<body>
-
-    <!-- Navigation -->
-
-    <header>
-        <nav>
-            <div class="logo">Darren.</div>
-
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="bookshelf.html">Bookshelf</a></li>
-                <li><a href="#war-fry">The War Fry</a></li>
-                <li><a href="https://wispy-and-the-magic-world.daorongwu.com/">Wispy and the Magic World</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Home -->
-
-        <section class="hero" id="home">
-            <h1>Hello, I'm <span>Darren</span></h1>
-
-            <h2>Student | Programmer | Creator</h2>
-
-            <p>
-                Welcome to my personal portfolio!
-                I enjoy coding, creating projects,
-                and learning new technologies.
-            </p>
-
-            <a href="#projects" class="btn">
-                View My Work
-            </a>
-        </section>
-
-    <!-- About -->
-
-    <section class="about" id="about">
-        <h2 class="section-title">
-            About <span>Me</span>
-        </h2>
-
-        <p>
-            Hi! I'm a passionate programmer who
-            enjoys solving problems and building
-            interesting projects.
-
-            I love learning Python, HTML, CSS,
-            and exploring the world of technology.
-
-            My goal is to keep improving my skills
-            and create amazing things!
-        </p>
-    </section>
-
-    <!-- Skills -->
-
-    <section id="skills">
-        <h2 class="section-title">
-            My <span>Skills</span>
-        </h2>
-
-        <div class="skills-container">
-            <div class="skill">Python</div>
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">Problem Solving</div>
+<body id="home">
+<header>
+    <nav>
+        <a class="logo" href="#home"><span>&lt;/&gt;</span> Darren</a>
+        <a href="#projects">Projects</a>
+        <a href="#medals">Medals</a>
+        <a href="bookshelf.html">Bookshelf</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+<main>
+    <section id="about">
+        <div>
+            <div class="eyebrow">● &nbsp; Student &amp; software enthusiast</div>
+            <h1>Hi, I’m <span>Darren.</span></h1>
+            <p>I build games, websites and little tools. My favourite part of coding is turning an idea into something friends can play together.</p>
+            <div id="skills"><b>Python</b><b>HTML</b><b>CSS</b><b>JavaScript</b></div>
         </div>
+        <img src="computer.svg" alt="" width="480" height="328">
     </section>
-
-    <!-- Projects -->
-
-    <section class="projects" id="projects">
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
-
+    <section id="projects" aria-label="Projects" aria-roledescription="carousel">
+        <div class="heading">
+            <h2><span>//</span> Projects</h2>
+            <div id="controls" hidden>
+                <output></output>
+                <button aria-label="Previous project">←</button>
+                <button aria-label="Next project">→</button>
+            </div>
+        </div>
+        <div id="slides" aria-live="polite">
         <article id="war-fry" class="game-card">
             <div class="game-intro">
                 <img src="https://the-war-fry.vercel.app/assets/war-fry-icon.svg" alt="" width="156" height="156" loading="lazy">
@@ -461,6 +59,7 @@
             <div class="game-intro">
                 <img src="https://wispy-and-the-magic-world.daorongwu.com/icon.svg" alt="" width="156" height="156" loading="lazy">
                 <div>
+                    <span class="eyebrow">10 REALMS · SOLO OR ONLINE CO-OP</span>
                     <h3>Wispy and the Magic World</h3>
                     <p>Guide a little mage through ten cursed realms. Jump across floating islands and battle bosses solo or with a friend online.</p>
                     <div class="game-actions">
@@ -472,84 +71,61 @@
             <div id="wispy-preview"></div>
         </article>
 
-        <div class="project-container">
 
-            <article class="project-card">
-                <h3>Python Quiz Game</h3>
-
-                <p>
-                    An interactive quiz application
-                    built using Python and Tkinter.
-                </p>
-
-                <a href="#">
-                    View Project →
-                </a>
-            </article>
-
-            <article class="project-card">
-                <h3>Personal Website</h3>
-
-                <p>
-                    A responsive personal website
-                    created with HTML and CSS.
-                </p>
-
-                <a href="#">
-                    View Project →
-                </a>
-            </article>
-
-            <article class="project-card">
-                <h3>Calculator</h3>
-
-                <p>
-                    A simple calculator that performs
-                    basic mathematical operations.
-                </p>
-
-                <a href="#">
-                    View Project →
-                </a>
-            </article>
-
+        <article id="books">
+            <div class="game-intro">
+                <strong>📚</strong>
+                <div>
+                    <span class="eyebrow">Web project</span>
+                    <h3>My Bookshelf</h3>
+                    <p>A digital shelf for my reading collection.</p>
+                    <a class="btn" href="bookshelf.html">Browse books →</a>
+                </div>
+            </div>
+        </article>
+        <article id="quiz">
+            <div class="game-intro">
+                <strong>?</strong>
+                <div><span class="eyebrow">Python · Tkinter</span>
+                    <h3>Python Quiz Game</h3>
+                    <p>An interactive quiz with a desktop interface built in Tkinter.</p>
+                </div>
+            </div>
+        </article>
+        <article id="website">
+            <div class="game-intro">
+                <strong>&lt;/&gt;</strong>
+                <div><span class="eyebrow">HTML · CSS · JavaScript</span>
+                    <h3>Personal Website</h3>
+                    <p>You’re exploring it now! I built this responsive portfolio to share my games, projects and achievements.</p>
+                </div>
+            </div>
+        </article>
+        <article id="calculator">
+            <div class="game-intro">
+                <strong>±</strong>
+                <div><span class="eyebrow">Utility</span>
+                    <h3>Calculator</h3>
+                    <p>A small tool for addition, subtraction, multiplication and division.</p>
+                </div>
+            </div>
+        </article>
         </div>
     </section>
-
-    <!-- Contact -->
-
-    <section class="contact" id="contact">
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
-
-        <p>
-            Have a question or want to work together?
-            Feel free to contact me!
-        </p>
-
-        <a
-            href="mailto:darren@example.com"
-            class="btn"
-        >
-            Send Email
-        </a>
+    <section id="medals">
+        <h2><span>//</span> My medals</h2>
+        <div class="awards">
+            <div>🏅 <h3>ICAS Science <small>Year 4</small></h3></div>
+            <div>🏅 <h3>ICAS Science <small>Year 5</small></h3></div>
+        </div>
     </section>
-
-    </main>
-
-    <!-- Footer -->
-
-    <footer>
-        <p>
-            © 2026 Darren.
-            All Rights Reserved.
-        </p>
-    </footer>
-
-    <button id="back-to-top" aria-label="Back to top" title="Go to top">↑</button>
-
-    <script>
+</main>
+<footer id="contact">
+    © 2026 Darren
+    <a href="mailto:darren@example.com">Send email ↗</a>
+    <a href="#home">Back to top ↑</a>
+</footer>
+<script>
         for (const card of document.querySelectorAll('.game-card')) {
             const toggle = card.querySelector('button');
             const preview = document.getElementById(toggle.getAttribute('aria-controls'));
@@ -572,20 +148,46 @@
             });
         }
 
-        const backToTop = document.getElementById('back-to-top');
 
-        window.onscroll = function() {
-            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                backToTop.classList.add('show');
-            } else {
-                backToTop.classList.remove('show');
-            }
-        };
+        const slides = [...document.querySelectorAll('#slides article')];
+        const controls = document.querySelector('#controls');
+        let current = 0;
 
-        backToTop.onclick = function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-    </script>
+        function showProject(index) {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                slide.hidden = i !== current;
+                if (slide.hidden) {
+                    slide.querySelector('iframe')?.remove();
+                    const button = slide.querySelector('button');
+                    if (button) {
+                        button.setAttribute('aria-expanded', 'false');
+                        button.textContent = 'Play preview';
+                    }
+                }
+            });
+            controls.querySelector('output').textContent =
+                String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        }
 
+        function followLink() {
+            const index = slides.findIndex(slide => '#' + slide.id === location.hash);
+            if (index < 0) return;
+            showProject(index);
+            document.querySelector('#projects').scrollIntoView();
+        }
+
+        controls.hidden = false;
+        const [previous, next] = controls.querySelectorAll('button');
+        previous.onclick = () => showProject(current - 1);
+        next.onclick = () => showProject(current + 1);
+        document.querySelector('#projects').addEventListener('keydown', event => {
+            if (event.key === 'ArrowRight') next.click();
+            if (event.key === 'ArrowLeft') previous.click();
+        });
+        showProject(0);
+        followLink();
+        window.addEventListener('hashchange', followLink);
+</script>
 </body>
 </html>

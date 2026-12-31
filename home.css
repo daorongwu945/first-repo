@@ -1,0 +1,67 @@
+* { box-sizing: border-box }
+:root { --mint: #69f5c6; --line: #293342; --mono: ui-monospace, Menlo, monospace }
+body { margin: 0; color: #f5f6ff; background: #0b1019; font: 16px/1.55 system-ui,sans-serif }
+header { border-bottom: 1px solid var(--line) }
+nav, main, footer { width: min(1080px, 90%); margin: auto }
+nav, footer, .heading, #controls, .game-actions, #skills, .awards > div { display: flex; align-items: center; gap: 18px }
+[hidden] { display: none !important }
+nav, footer { padding: 22px 0; font-size: 15px; gap: 32px; color: #c9d1de }
+.logo { margin-right: auto; font: bold 23px var(--mono); color: white }
+a { color: inherit; text-decoration: none }
+span, a:hover, output { color: var(--mint) }
+#about { display: grid; grid-template-columns: 55% 45%; align-items: center; padding: 48px 0 }
+#about img {
+    width: 100%; height: auto;
+    background: radial-gradient(#8a8dce35 1px, transparent 1px) center/18px 18px,
+                radial-gradient(ellipse, #42317566, transparent 70%);
+}
+.eyebrow, output, small { font: bold 13px/1.5 var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--mint) }
+h1,h2,h3 { margin: 0; line-height: 1.15; letter-spacing: -.04em }
+h1 { font-size: clamp(44px,6.6vw,84px); margin-top: 16px; letter-spacing: -.065em }
+h2 { font-size: 34px }
+h2 span { font: 24px var(--mono) }
+h3 { font-size: 36px }
+p { color: #bac4d5; max-width: 570px; font-size: 18px; margin: 14px 0 24px }
+#skills { flex-wrap: wrap; gap: 8px }
+b { font: 14px var(--mono); padding: 6px 10px; background: #191d30; color: #c9b6ff; border-radius: 6px }
+.heading { justify-content: space-between }
+#controls { gap: 9px }
+output { margin-right: 8px; color: #bbc6d9 }
+button { cursor: pointer; background: #151e2b; color: white; border: 1px solid #425067; border-radius: 50%; width: 44px; height: 44px; font-size: 22px }
+button:hover { border-color: var(--mint); color: var(--mint) }
+article, .awards > div { background: #141d2b; border: 1px solid #2d394c; border-radius: 18px; overflow: hidden; margin-top: 22px }
+.game-intro { display: grid; grid-template-columns: 38% 1fr; min-height: 310px }
+.game-intro > div { align-self: center; padding: 32px 7% }
+.game-intro img, strong {
+    width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; padding: 44px;
+    background: radial-gradient(#ffffff38 1px, transparent 1px) center/14px 14px, linear-gradient(135deg,#524299,#232545);
+}
+#war-fry img { background-color: #ffb357; background-image: radial-gradient(#fff7 1px,transparent 1px),linear-gradient(135deg,#ffcb63,#ff8056) }
+strong { display: grid; place-content: center; font: bold 74px var(--mono) }
+article h3 { margin-top: 10px }
+article p { font-size: 16px }
+.game-actions { flex-wrap: wrap; font-size: 15px }
+.btn { display: inline-block; background: var(--mint); color: #081918; border: none; font: bold 15px system-ui; padding: 12px 18px; width: auto; height: auto; border-radius: 8px }
+.btn:hover { background: white; color: #081918 }
+iframe { display: block; width: 100%; height: min(75vh,650px); border: none }
+#projects, #medals { scroll-margin-top: 20px; margin-bottom: 58px }
+.awards { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px }
+.awards > div { padding: 26px; font-size: 52px; background: linear-gradient(110deg,#302a26,#151c29 65%) }
+.awards h3 { font-size: 24px }
+small { display: block; margin-top: 6px; color: #ffc878 }
+footer { border-top: 1px solid var(--line); flex-wrap: wrap }
+footer a:first-child { margin-left: auto }
+@media(max-width: 760px) {
+    nav,footer { gap: 14px; font-size: 14px; flex-wrap: wrap; justify-content: space-between }
+    .logo { width: 100% }
+    #about, .game-intro, .awards { grid-template-columns: 1fr }
+    #about { padding: 36px 0 22px }
+    #about img { max-width: 320px; margin: 18px auto 0 }
+    .game-intro img, strong { height: 190px; padding: 22px }
+    h2,h3 { font-size: 26px }
+    h2 span { display: none }
+    .heading, #controls { gap: 5px }
+    output { font-size: 12px; margin: 0 }
+    b { padding: 5px; font-size: 12px }
+    .eyebrow { font-size: 11px }
+}
