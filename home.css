@@ -43,7 +43,17 @@ article p { font-size: 16px }
 .game-actions { flex-wrap: wrap; font-size: 15px }
 .btn { display: inline-block; background: var(--mint); color: #081918; border: none; font: bold 15px system-ui; padding: 12px 18px; width: auto; height: auto; border-radius: 8px }
 .btn:hover { background: white; color: #081918 }
-iframe { display: block; width: 100%; height: min(75vh,650px); border: none }
+body:has(#game-preview[open]) { overflow: hidden }
+#game-preview {
+    width: min(1080px, 96vw); height: min(740px, 92dvh); padding: 0;
+    background: #141d2b; color: inherit; border: 1px solid #425067; border-radius: 18px;
+}
+#game-preview[open] { display: flex; flex-direction: column }
+#game-preview::backdrop { background: #030710cc; backdrop-filter: blur(5px) }
+#game-preview header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px }
+#preview-title { font-size: 20px }
+#game-preview button { flex: none }
+#game-preview iframe { flex: 1; min-height: 0; width: 100%; border: none }
 #projects, #medals { scroll-margin-top: 20px; margin-bottom: 58px }
 .awards { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px }
 .awards > div { padding: 26px; font-size: 52px; background: linear-gradient(110deg,#302a26,#151c29 65%) }

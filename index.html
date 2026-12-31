@@ -47,12 +47,11 @@
                     <h3>The War Fry</h3>
                     <p>One little fry against a flock of hungry seagulls. Dodge dive attacks, merge kitchen weapons and take down the Gullfather to rescue Mom.</p>
                     <div class="game-actions">
-                        <button type="button" class="btn" aria-expanded="false" aria-controls="war-fry-preview" hidden>Play preview</button>
+                        <button type="button" class="btn" aria-haspopup="dialog" aria-controls="game-preview" hidden>Play preview</button>
                         <a href="https://the-war-fry.daorongwu.com/">Open full game →</a>
                     </div>
                 </div>
             </div>
-            <div id="war-fry-preview"></div>
         </article>
 
         <article id="wispy" class="game-card">
@@ -63,12 +62,11 @@
                     <h3>Wispy and the Magic World</h3>
                     <p>Guide a little mage through ten cursed realms. Jump across floating islands and battle bosses solo or with a friend online.</p>
                     <div class="game-actions">
-                        <button type="button" class="btn" id="preview-toggle" aria-expanded="false" aria-controls="wispy-preview" hidden>Play preview</button>
+                        <button type="button" class="btn" aria-haspopup="dialog" aria-controls="game-preview" hidden>Play preview</button>
                         <a href="https://wispy-and-the-magic-world.daorongwu.com/">Open full game →</a>
                     </div>
                 </div>
             </div>
-            <div id="wispy-preview"></div>
         </article>
 
 
@@ -125,46 +123,44 @@
     <a href="mailto:darren@example.com">Send email ↗</a>
     <a href="#home">Back to top ↑</a>
 </footer>
+<dialog id="game-preview" aria-labelledby="preview-title">
+    <header>
+        <h2 id="preview-title"></h2>
+        <button type="button" aria-label="Close preview" autofocus>×</button>
+    </header>
+</dialog>
 <script>
+        const preview = document.querySelector('#game-preview');
+        const title = preview.querySelector('h2');
+        preview.querySelector('button').onclick = () => preview.close();
+        preview.addEventListener('click', event => {
+            if (event.target === preview) preview.close();
+        });
+        preview.addEventListener('close', () => preview.querySelector('iframe')?.remove());
+
         for (const card of document.querySelectorAll('.game-card')) {
-            const toggle = card.querySelector('button');
-            const preview = document.getElementById(toggle.getAttribute('aria-controls'));
-            toggle.hidden = false;
-            toggle.addEventListener('click', () => {
-                const opening = !preview.firstElementChild;
-                if (opening) {
-                    const game = document.createElement('iframe');
-                    game.title = card.querySelector('h3').textContent + ' playable preview';
-                    game.src = card.querySelector('a').href;
-                    game.allowFullscreen = true;
-                    preview.append(game);
-                    game.scrollIntoView({ block: 'center' });
-                } else {
-                    preview.replaceChildren();
-                    toggle.scrollIntoView({ block: 'center' });
-                }
-                toggle.setAttribute('aria-expanded', String(opening));
-                toggle.textContent = opening ? 'Close preview' : 'Play preview';
+            const button = card.querySelector('button');
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                title.textContent = card.querySelector('h3').textContent;
+                const game = document.createElement('iframe');
+                game.title = title.textContent + ' playable preview';
+                game.src = card.querySelector('a').href;
+                game.allowFullscreen = true;
+                preview.append(game);
+                preview.showModal();
             });
         }
-
 
         const slides = [...document.querySelectorAll('#slides article')];
         const controls = document.querySelector('#controls');
         let current = 0;
 
         function showProject(index) {
+            if (preview.open) preview.close();
             current = (index + slides.length) % slides.length;
             slides.forEach((slide, i) => {
                 slide.hidden = i !== current;
-                if (slide.hidden) {
-                    slide.querySelector('iframe')?.remove();
-                    const button = slide.querySelector('button');
-                    if (button) {
-                        button.setAttribute('aria-expanded', 'false');
-                        button.textContent = 'Play preview';
-                    }
-                }
             });
             controls.querySelector('output').textContent =
                 String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
